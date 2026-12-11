@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রভার জন্য বিশেষ সারপ্রাইজ ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top left, #ffe4ee, #f3e8ff 45%, #e0f2fe 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ওপেনিং গিফট ওভারলে */
+    .gift-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff6b8b 0%, #ff85a2 45%, #8b5cf6 100%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .gift-overlay.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .gift-box-glow {
+      animation: floatGift 2.5s ease-in-out infinite;
+      box-shadow: 0 25px 60px rgba(88, 28, 135, 0.35), 0 0 35px rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .gift-emoji {
+      display: inline-block;
+      animation: bounceGift 1.6s infinite;
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12) rotate(-6deg); }
+      75% { transform: scale(1.12) rotate(6deg); }
+    }
+
+    /* মূল পেজ রিভিল */
+    .main-container {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .main-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ৩ডি ফ্লিপ কার্ড */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 180px;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* গ্লোয়িং পালস */
+    .glow-pulse {
+      animation: glowPulse 2s infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35); }
+      50% { box-shadow: 0 8px 36px rgba(225, 29, 72, 0.65), 0 0 18px rgba(244, 114, 182, 0.65); }
+    }
+
+    /* স্ক্রিনে ভেসে ওঠা "আমার প্রভা 💖" */
+    .floating-probha {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 5;
+      font-weight: 700;
+      color: #be185d;
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.75), 0 0 22px rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      animation: probhaFloatUp linear forwards;
+    }
+
+    @keyframes probhaFloatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-112vh) scale(1.15); opacity: 0; }
+    }
+
+    /* কনফেটি ও ইমোজি শাওয়ার */
+    .confetti-piece {
+      position: fixed;
+      top: -15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 100;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(108vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .shower-emoji {
+      position: fixed;
+      bottom: -40px;
+      font-size: 28px;
+      pointer-events: none;
+      z-index: 101;
+      animation: showerUp linear forwards;
+    }
+
+    @keyframes showerUp {
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4) rotate(25deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- ব্যাকগ্রাউন্ড মিউজিক -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- এখানে তোমার গানের লিংক বা song.mp3 দাও -->
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- মিউজিক টগল বাটন -->
+  <button
+    id="musicToggle"
+    onclick="toggleMusic()"
+    class="hidden fixed top-4 right-4 z-40 bg-white/90 backdrop-blur-md border border-pink-200 text-pink-700 px-3.5 py-2 rounded-full shadow-lg text-sm font-semibold flex items-center gap-1.5 hover:scale-105 active:scale-95 transition"
+    aria-label="গান চালু বা বন্ধ করুন"
+  >
+    <span id="musicIcon">🔊</span>
+    <span id="musicText">গান চলছে</span>
+  </button>
+
+  <!-- ১. ওপেনিং গিফট বক্স ওভারলে -->
+  <div id="giftOverlay" class="gift-overlay">
+    <div class="gift-box-glow bg-white/95 backdrop-blur-md rounded-3xl p-8 max-w-sm w-full text-center border border-white">
+      <div class="gift-emoji text-6xl mb-4">🎁</div>
+      <h2 class="text-2xl font-bold text-rose-600 mb-2">প্রভার জন্য একটা ছোট্ট সারপ্রাইজ 🎁</h2>
+      <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+        আজ কোনো জন্মদিন না, তবু ঝগড়া ছাড়া মন খুলে কিছু বলার জন্য এই পেজটা বানানো। নিচের বাটনে চাপ দিয়ে খুলে দেখো ✨
+      </p>
+      <button
+        onclick="openSurprise()"
+        class="w-full bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white font-bold py-3.5 px-6 rounded-full shadow-xl hover:scale-105 active:scale-95 transition text-base"
+      >
+        সারপ্রাইজ খুলে দেখো 💖
+      </button>
+    </div>
+  </div>
+
+  <!-- মূল কন্টেন্ট -->
+  <main id="mainContent" class="main-container max-w-xl mx-auto px-4 pt-12 pb-24 space-y-6">
+
+    <!-- হিরো সেকশন -->
+    <section class="bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white text-center">
+      <span class="inline-block bg-gradient-to-r from-rose-100 to-purple-100 text-rose-700 text-xs font-bold px-4 py-1.5 rounded-full mb-3">
+        একই সালের দুই ঝগড়ুটে • আজ শুধুই শান্তি ✨
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">
+        হাই প্রভা! আজ কোনো ঝগড়া চলবে না 😄
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        নিচের প্রতিটা কার্ডে চাপ দাও—কার্ড উল্টে গিয়ে তোমার জন্য মনের কথা বের হবে! 💌
+      </p>
+    </section>
+
+    <!-- ২. ৩ডি ফ্লিপ-কার্ড চিঠি -->
+    <!-- চিঠি ১ -->
+    <section class="flip-card" onclick="flipCard(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front glow-pulse bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-xl border border-pink-300 items-center text-center">
+          <div class="text-3xl mb-2">💌</div>
+          <h3 class="text-lg sm:text-xl font-bold">তোমার জন্য ছোট চিঠি ১ (এখানে চাপ দাও 💌)</h3>
+          <p class="text-pink-100 text-xs mt-1">কার্ডটা উল্টে দেখতে এখানে ট্যাপ করো ✨</p>
+        </div>
+        <div class="flip-card-back bg-white/95 backdrop-blur-md shadow-xl border-2 border-pink-200 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            ছোটবেলা থেকে আমাদের সম্পর্কটা শুধুই ফাইটিং আর ঝগড়ার। একটু কথা হলেই ঝগড়া শুরু হতো! কিন্তু সত্যি বলতে, ঝগড়ার চেয়ে আমার মনে তোমার জন্য মায়া আর ভালোবাসাই বেশি ছিল। তুমি রাগ করলে সুন্দর লাগতো বলেই ইচ্ছে করে জ্বালাতাম! 😘
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- চিঠি ২ -->
+    <section class="flip-card" onclick="flipCard(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front glow-pulse bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-xl border border-purple-300 items-center text-center">
+          <div class="text-3xl mb-2">✨</div>
+          <h3 class="text-lg sm:text-xl font-bold">২ নম্বর চিঠি (এখানে চাপ দাও 💌)</h3>
+          <p class="text-purple-100 text-xs mt-1">কার্ডটা উল্টে দেখতে এখানে ট্যাপ করো ✨</p>
+        </div>
+        <div class="flip-card-back bg-white/95 backdrop-blur-md shadow-xl border-2 border-purple-200 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            কাল হঠাৎ ফ্রেন্ড রিকোয়েস্ট দিয়ে সব ভুল স্বীকার করে মনের কথা বললাম। জানি এতদিন জ্বালানোর পর হঠাৎ বিশ্বাস করতে কষ্ট হচ্ছে। কিন্তু সত্যিই চাই, পুরনো সব ঝগড়া ভুলে এবার আমাদের সুন্দর একটা সম্পর্ক হোক। ❤️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- চিঠি ৩ -->
+    <section class="flip-card" onclick="flipCard(this)">
+      <div class="flip-card-inner">
+        <div class="flip-card-front glow-pulse bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-xl border border-rose-300 items-center text-center">
+          <div class="text-3xl mb-2">🌹</div>
+          <h3 class="text-lg sm:text-xl font-bold">৩ নম্বর চিঠি (এখানে চাপ দাও 💌)</h3>
+          <p class="text-rose-100 text-xs mt-1">কার্ডটা উল্টে দেখতে এখানে ট্যাপ করো ✨</p>
+        </div>
+        <div class="flip-card-back bg-white/95 backdrop-blur-md shadow-xl border-2 border-rose-200 text-slate-700 text-sm sm:text-base leading-relaxed">
+          <p>
+            পুরনো সব রাগ আর ঝগড়া ভুলে আজ থেকে একদম নতুন করে মন খুলে কথা বলা শুরু হোক। তোমার রাগ ভাঙাতে আমি সবসময়ই প্রস্তুত! 🥰
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৩. লং ড্রাইভের ইনভাইটেশন ও হ্যাঁ/না গেম -->
+    <section id="longDriveCard" class="relative bg-gradient-to-br from-white via-rose-50 to-purple-50 rounded-3xl p-6 shadow-xl border-2 border-pink-200 text-center overflow-visible">
+      <div class="text-3xl mb-2">🏍️💨</div>
+      <h2 class="text-xl sm:text-2xl font-bold text-rose-700 mb-3">
+        লং ড্রাইভের দাওয়াত 💖
+      </h2>
+      <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
+        বলো দুজন একদিন লং ড্রাইভে যাই... ওখানে গিয়ে আমাকে ইচ্ছে মতো পিটিও, তোমার সব রাগ ঝেড়ে ফেলো! চলো দুজন লং ড্রাইভে যাই—হ্যাঁ-তে চাপ দাও, না গেলে না-তে চাপ দাও।
+      </p>
+
+      <!-- হ্যাঁ এবং না বাটনের এরিনা (হ্যাঁ-এর চারপাশেই না ঘুরবে) -->
+      <div id="btnArena" class="relative inline-flex items-center justify-center gap-4 py-6 px-4 min-h-[110px]">
+        <button
+          id="yesBtn"
+          onclick="acceptLongDrive()"
+          class="relative z-10 glow-pulse bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold py-3.5 px-8 rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition text-base sm:text-lg"
+        >
+          হ্যাঁ 💖
+        </button>
+
+        <button
+          id="noBtn"
+          onmouseover="dodgeNo(event)"
+          ontouchstart="dodgeNo(event)"
+          onclick="dodgeNo(event)"
+          class="z-30 bg-purple-100 text-purple-800 border-2 border-purple-300 font-bold py-3.5 px-8 rounded-2xl shadow-lg transition-all duration-200 ease-out text-base sm:text-lg select-none whitespace-nowrap"
+        >
+          না 😤
+        </button>
+      </div>
+
+      <div
+        id="gameMessage"
+        class="hidden mt-5 p-4 rounded-2xl bg-rose-100/90 border border-rose-300 text-rose-800 font-semibold text-sm sm:text-base leading-relaxed shadow-inner"
+      ></div>
+    </section>
+
+  </main>
+
+  <script>
+    // গিফট বক্স খোলা, গান চালু করা এবং কনফেটি ছড়ানো
+    function openSurprise() {
+      const overlay = document.getElementById("giftOverlay");
+      const main = document.getElementById("mainContent");
+      const music = document.getElementById("bgMusic");
+      const toggleBtn = document.getElementById("musicToggle");
+
+      overlay.classList.add("hide");
+      main.classList.add("show");
+      toggleBtn.classList.remove("hidden");
+
+      if (music) {
+        music.play().catch(() => {
+          document.getElementById("musicIcon").textContent = "🔇";
+          document.getElementById("musicText").textContent = "গান চালাতে চাপো";
+        });
+      }
+
+      launchConfetti(35);
+      launchShower(["💖", "✨", "🎉"], 16);
+      startFloatingProbha();
+    }
+
+    // স্ক্রিন জুড়ে "আমার প্রভা 💖" ভেসে ওঠা
+    let probhaInterval = null;
+    function startFloatingProbha() {
+      if (probhaInterval) return;
+      probhaInterval = setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "floating-probha";
+        el.textContent = "আমার প্রভা 💖";
+        el.style.left = Math.random() * 78 + "vw";
+        el.style.fontSize = (Math.random() * 8 + 15) + "px";
+        el.style.animationDuration = (Math.random() * 4 + 6) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 10500);
+      }, 1100);
+    }
+
+    // গান চালু/বন্ধ করা
+    function toggleMusic() {
+      const music = document.getElementById("bgMusic");
+      const icon = document.getElementById("musicIcon");
+      const text = document.getElementById("musicText");
+
+      if (music.paused) {
+        music.play().catch(() => {});
+        icon.textContent = "🔊";
+        text.textContent = "গান চলছে";
+      } else {
+        music.pause();
+        icon.textContent = "🔇";
+        text.textContent = "গান বন্ধ";
+      }
+    }
+
+    // ৩ডি কার্ড ওল্টানো ও চুমার ইমোজি ছড়ানো
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+      launchShower(["😘", "💋", "💖"], 18);
+    }
+
+    // "না 😤" বাটনটি সবসময় "হ্যাঁ 💖" বাটনের চারপাশে প্রায় ১ ইঞ্চি (~75px-90px) দূরত্বের ভেতরেই ঘুরবে
+    let currentOrbitIndex = -1;
+    function dodgeNo(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      const card = document.getElementById("longDriveCard");
+      const arena = document.getElementById("btnArena");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const msg = document.getElementById("gameMessage");
+
+      msg.classList.remove("hidden");
+      msg.textContent =
+        "যতক্ষণ না তুমি হ্যাঁ-তে চাপ দিয়ে লং ড্রাইভে যাওয়ার জন্য রাজি হচ্ছো, ততক্ষণ না বাটন ঘুরতেই থাকবে! 🥹";
+
+      // বাটনটি যাতে কখনোই হারিয়ে না যায় সেজন্য btnArena-র ভেতরে position: absolute ব্যবহার করা হয়েছে
+      noBtn.style.position = "absolute";
+      noBtn.style.margin = "0";
+
+      // #yesBtn এর কেন্দ্রবিন্দু (#btnArena এর সাপেক্ষে)
+      const yesCenterX = yesBtn.offsetLeft + yesBtn.offsetWidth / 2;
+      const yesCenterY = yesBtn.offsetTop + yesBtn.offsetHeight / 2;
+
+      const noW = noBtn.offsetWidth || 105;
+      const noH = noBtn.offsetHeight || 50;
+
+      // "হ্যাঁ 💖" বাটনের চারপাশে ৮টি নির্দিষ্ট জায়গা (উপরে, নিচে, বামে, ডানে এবং ৪ কোণায় ~১ ইঞ্চি দূরে)
+      const orbitPositions = [
+        { dx: -105, dy: -75 }, // উপরে-বামে
+        { dx: 0,    dy: -82 }, // ঠিক উপরে
+        { dx: 105,  dy: -75 }, // উপরে-ডানে
+        { dx: 118,  dy: 0   }, // ডান পাশে
+        { dx: 105,  dy: 78  }, // নিচে-ডানে
+        { dx: 0,    dy: 84  }, // ঠিক নিচে
+        { dx: -105, dy: 78  }, // নিচে-বামে
+        { dx: -118, dy: 0   }  // বাম পাশে
+      ];
+
+      // আগের অবস্থান থেকে ভিন্ন একটি অবস্থান বেছে নেওয়া
+      let nextIndex;
+      do {
+        nextIndex = Math.floor(Math.random() * orbitPositions.length);
+      } while (nextIndex === currentOrbitIndex);
+      currentOrbitIndex = nextIndex;
+
+      const pos = orbitPositions[nextIndex];
+      let targetLeft = yesCenterX + pos.dx - noW / 2;
+      let targetTop = yesCenterY + pos.dy - noH / 2;
+
+      // কার্ডের দুই পাশের সীমানার ভেতরেই রাখা যাতে মোবাইলের স্ক্রিন কেটে বাইরে না যায়
+      const arenaRect = arena.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const minLeftInArena = (cardRect.left - arenaRect.left) + 10;
+      const maxLeftInArena = (cardRect.right - arenaRect.left) - noW - 10;
+
+      targetLeft = Math.min(Math.max(minLeftInArena, targetLeft), maxLeftInArena);
+
+      noBtn.style.left = Math.round(targetLeft) + "px";
+      noBtn.style.top = Math.round(targetTop) + "px";
+    }
+
+    // "হ্যাঁ 💖" বাটনে চাপ দিলে চুমার/লাভ ইমোজি ও ফাইনাল মেসেজ
+    function acceptLongDrive() {
+      const noBtn = document.getElementById("noBtn");
+      const msg = document.getElementById("gameMessage");
+
+      if (noBtn) noBtn.style.display = "none";
+
+      msg.classList.remove("hidden");
+      msg.classList.add("glow-pulse");
+      msg.textContent = "আমি জানতাম তুমি আমাকে ফিরিয়ে দিবে না 😘 আমার কথায় রাজি হবেই!";
+
+      launchConfetti(50);
+      launchShower(["😘", "💋", "❤️"], 35);
+    }
+
+    // কনফেটি অ্যানিমেশন
+    function launchConfetti(count) {
+      const colors = ["#ff4d8d", "#8b5cf6", "#06b6d4", "#f59e0b", "#10b981"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 1.8 + 1.8) + "s";
+        piece.style.animationDelay = (Math.random() * 0.4) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    // ইমোজি শাওয়ার অ্যানিমেশন
+    function launchShower(emojis, count) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "shower-emoji";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 92 + "vw";
+        el.style.animationDuration = (Math.random() * 1.8 + 2.0) + "s";
+        el.style.animationDelay = (Math.random() * 0.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4400);
+      }
+    }
+  </script>
+</body>
+</html>
